@@ -7,11 +7,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install arduino-cli
         run: |
-          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
-          echo "$HOME/bin" >> $GITHUB_PATH
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=/usr/local/bin sh
+          arduino-cli version
       - name: Build ESP8266
         run: |
-          export PATH="$HOME/bin:$PATH"
           arduino-cli config init
           arduino-cli config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json
           arduino-cli core update-index
@@ -22,4 +21,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: esp8266-firmware-bin
-          path: build/*.binact
+          path: build/*.bin
